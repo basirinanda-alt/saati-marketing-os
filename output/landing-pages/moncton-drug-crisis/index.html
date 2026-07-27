@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Moncton's Overdose Crisis Is Getting Worse — And What Our Community Can Do</title>
+<meta name="description" content="Drug use and overdoses are rising sharply in Moncton, New Brunswick. A compassionate, evidence-based look at what's happening, why, and how the community can respond.">
+<style>
+  :root{
+    --ink:#1f2d3d; --muted:#5c6675; --teal:#2a6f77; --gold:#d98a29;
+    --red:#b5482f; --soft:#f3efe8; --line:#e4ddcf; --paper:#fffdf9;
+    --maxw:760px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif;line-height:1.72;font-size:18px;
+    -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;}
+  h1,h2,h3,.kicker,.btn,.tag,figcaption,.meta,nav,.card-h,label,input,button{
+    font-family:'Helvetica Neue',Arial,sans-serif;}
+  /* Hero */
+  header.hero{position:relative;color:#fff;text-align:center;overflow:hidden;}
+  header.hero img{width:100%;display:block;max-height:460px;object-fit:cover;}
+  .hero-overlay{position:absolute;inset:0;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;padding:24px;
+    background:linear-gradient(180deg,rgba(20,30,46,.55),rgba(20,30,46,.20) 45%,rgba(20,30,46,.55));}
+  .kicker{letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:700;
+    color:#ffe6c2;margin:0 0 12px;}
+  header.hero h1{font-size:clamp(26px,4.6vw,44px);line-height:1.18;margin:0;max-width:18ch;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);font-weight:800;}
+  .dek{margin:16px auto 0;max-width:46ch;font-family:Georgia,serif;font-size:clamp(16px,2.3vw,20px);
+    color:#f4ece0;font-style:italic;text-shadow:0 1px 10px rgba(0,0,0,.4);}
+  .meta{color:var(--muted);font-size:14px;border-bottom:1px solid var(--line);
+    padding:22px 0 18px;margin-top:28px;}
+  .meta b{color:var(--ink);}
+  article{padding-top:6px;}
+  p{margin:0 0 20px;}
+  h2{font-size:26px;line-height:1.25;margin:46px 0 14px;font-weight:800;}
+  h2 .num{color:var(--gold);}
+  h3{font-size:19px;margin:30px 0 6px;font-weight:700;}
+  a{color:var(--teal);}
+  .lead{font-size:21px;line-height:1.6;color:#27313f;}
+  figure{margin:30px 0;}
+  figure img{width:100%;border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 30px rgba(31,45,61,.07);background:#fff;}
+  figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.5;}
+  blockquote{margin:26px 0;padding:14px 22px;border-left:4px solid var(--gold);
+    background:var(--soft);border-radius:0 10px 10px 0;font-size:20px;font-style:italic;color:#2a3340;}
+  blockquote span{display:block;font-size:14px;font-style:normal;font-family:Arial,sans-serif;
+    color:var(--muted);margin-top:8px;}
+  .callout{background:#fbf6ee;border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:30px 0;}
+  .callout h3{margin-top:0;color:var(--teal);}
+  ul.clean{margin:0 0 20px;padding-left:0;list-style:none;}
+  ul.clean li{position:relative;padding:0 0 12px 30px;}
+  ul.clean li:before{content:"";position:absolute;left:6px;top:12px;width:8px;height:8px;
+    border-radius:50%;background:var(--gold);}
+  .stat-row{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0;}
+  .stat{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:18px 16px;text-align:center;box-shadow:0 6px 18px rgba(31,45,61,.05);}
+  .stat .big{font-family:Arial,sans-serif;font-weight:800;font-size:30px;color:var(--red);line-height:1;}
+  .stat .lbl{font-family:Arial,sans-serif;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.35;}
+  /* News links */
+  .news{list-style:none;padding:0;margin:14px 0 0;}
+  .news li{border-bottom:1px solid var(--line);padding:14px 0;}
+  .news a{font-family:Arial,sans-serif;font-weight:600;text-decoration:none;font-size:16px;}
+  .news a:hover{text-decoration:underline;}
+  .news .src{display:block;font-family:Arial,sans-serif;font-size:12.5px;color:var(--muted);margin-top:3px;}
+  /* Signup */
+  .signup{background:linear-gradient(160deg,#1f2d3d,#2a6f77);color:#fff;border-radius:18px;
+    padding:34px 30px;margin:48px 0;text-align:center;}
+  .signup h2{color:#fff;margin:0 0 8px;}
+  .signup p{color:#dfeaec;max-width:46ch;margin:0 auto 20px;font-family:Arial,sans-serif;font-size:16px;}
+  .kit-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:480px;margin:0 auto;}
+  .kit-form input[type=email]{flex:1 1 240px;padding:14px 16px;border-radius:10px;border:0;
+    font-size:16px;min-width:0;}
+  .kit-form button{background:var(--gold);color:#1f2d3d;border:0;border-radius:10px;
+    padding:14px 24px;font-size:16px;font-weight:800;cursor:pointer;}
+  .kit-form button:hover{background:#e89a3c;}
+  .fineprint{font-family:Arial,sans-serif;font-size:12px;color:#bcd0d2;margin-top:14px;}
+  /* Resources */
+  .resources{background:var(--soft);border-radius:16px;padding:26px 26px 8px;margin:36px 0;}
+  .resources h2{margin-top:0;}
+  .resources dl{margin:0;}
+  .resources dt{font-family:Arial,sans-serif;font-weight:700;margin-top:14px;}
+  .resources dd{margin:2px 0 0;font-size:16.5px;}
+  .note{font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--line);
+    border-radius:12px;padding:18px 20px;margin:34px 0;line-height:1.6;}
+  .sources{font-size:13.5px;color:var(--muted);line-height:1.6;}
+  .sources h2{font-size:20px;color:var(--ink);}
+  .sources ol{padding-left:20px;}
+  .sources li{margin-bottom:8px;}
+  footer.site{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 60px;
+    font-family:Arial,sans-serif;font-size:13.5px;color:var(--muted);text-align:center;}
+  @media(max-width:520px){ body{font-size:17px;} .signup{padding:26px 18px;} }
+</style>
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '4282401895345015'); fbq('track', 'PageView');</script><noscript> <img height="1" width="1" src="https://www.facebook.com/tr?id=4282401895345015&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header class="hero">
+  <img src="assets/hero.svg" alt="The Moncton riverfront skyline and Gunningsville Bridge over the Petitcodiac River at dawn">
+  <div class="hero-overlay">
+    <p class="kicker">Community Awareness</p>
+    <h1>Why Moncton's Overdose Crisis Is Getting Worse — And What We Can Do Together</h1>
+    <p class="dek">Behind the numbers are neighbours, siblings, parents and friends. Here is what the evidence tells us — and where hope still lives.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="meta"><b>Saati · Atlantic Buddhist</b> &nbsp;|&nbsp; Community &amp; Compassion &nbsp;|&nbsp; Updated June 17, 2026 · 8-minute read</p>
+
+  <article>
+    <p class="lead">In the first two weeks of June 2026, front-line workers in Greater Moncton responded to <b>hundreds of overdoses</b> — a surge so steep that fire crews, paramedics and harm-reduction teams described numbers they had never seen before. It is the sharpest sign yet of a crisis that has been building quietly across New Brunswick for years.</p>
+
+    <p>This is not a story about statistics. It is a story about people in our own community — and about what compassion, clear eyes and collective action can still accomplish. At Saati, we believe awareness is the first act of care. So let's look honestly at what is happening, why, and how each of us can help.</p>
+
+    <h2><span class="num">01.</span> What is happening in Moncton</h2>
+    <p>Beginning over the late-May weekend of 2026, overdose calls in Greater Moncton — Moncton, Riverview and Dieppe — climbed dramatically. The Moncton Fire Department, which normally answers four or five overdose calls a day, was suddenly responding to roughly twenty a day, with more than twenty in a single shift at the peak. Fire Chief Conrad Landry called it unprecedented in the department's history.</p>
+
+    <blockquote>"We've never seen a spike like this."
+      <span>— Conrad Landry, Moncton Fire Chief, to CBC News, June 2026</span>
+    </blockquote>
+
+    <p>The scale becomes clearer when the agencies' tallies are placed side by side. Between May 29 and June 11, Ambulance New Brunswick logged 248 suspected-overdose calls in the region. Harvest House Atlantic recorded 309 overdose responses in just eleven days — an average of 28 a day, with one day reaching 52, of which 34 needed naloxone. The YMCA of Greater Moncton reported more than 75 responses of its own.</p>
+
+    <figure>
+      <img src="assets/chart1_surge.png" alt="Bar chart showing 248 Ambulance N.B. calls, 309 Harvest House responses, and 75-plus YMCA responses during the surge">
+      <figcaption>The overdose surge in Greater Moncton, late May to mid-June 2026, as reported by the agencies responding to it. Sources: Ambulance N.B.; Harvest House Atlantic; YMCA of Greater Moncton (via CBC News and CTV News Atlantic).</figcaption>
+    </figure>
+
+    <div class="stat-row">
+      <div class="stat"><div class="big">309</div><div class="lbl">overdose responses by Harvest House in 11 days</div></div>
+      <div class="stat"><div class="big">~20/day</div><div class="lbl">fire calls, up from 4–5 normally</div></div>
+      <div class="stat"><div class="big">248</div><div class="lbl">Ambulance N.B. calls, May 29–June 11</div></div>
+    </div>
+
+    <h2><span class="num">02.</span> A crisis that didn't start this month</h2>
+    <p>The June surge is acute, but it sits on top of a long, rising trend. New Brunswick Public Health recorded 78 opioid-related deaths in 2024 and 72 in 2023 — and in both years, fentanyl involvement reached an all-time high. Fentanyl was detected in 57 per cent of opioid-related deaths in 2024, up from 56 per cent in 2023 and about 40 per cent in 2022. Most of those who died were between 40 and 49 years old — a reminder that this crisis reaches well beyond any one stereotype.</p>
+
+    <figure>
+      <img src="assets/chart2_fentanyl.png" alt="Bar chart showing fentanyl detected in 40 percent of N.B. opioid deaths in 2022, 56 percent in 2023, and 57 percent in 2024">
+      <figcaption>Fentanyl is now present in the majority of New Brunswick's opioid-related deaths. Source: New Brunswick Public Health opioid-related harm surveillance reports (via CBC News, 2024 and 2025).</figcaption>
+    </figure>
+
+    <p>Nationally, the picture is mixed in a way that's important to understand. In 2024, Canada recorded 7,146 opioid-related deaths — an average of roughly 20 lives lost every day — which was actually a 17 per cent decrease from 2023. New Brunswick was among the provinces reporting fewer deaths in that federal dataset. Yet the toxicity of the drug supply has kept climbing, and 2026 has shown how quickly a single contaminated batch can overwhelm a city. Lower death counts do not mean lower danger.</p>
+
+    <h2><span class="num">03.</span> Why is it getting worse? Five evidence-based reasons</h2>
+
+    <h3>1. The unregulated supply is more poisonous than ever</h3>
+    <p>The single biggest driver is that street drugs are no longer what people think they are buying. During the June surge, Vitalité Health Network warned that local drugs may contain <b>medetomidine</b>, a powerful veterinary tranquilizer increasingly mixed into fentanyl. Harm-reduction workers also point to <b>xylazine</b> (another animal sedative) and <b>benzodiazepines</b> in the supply. In New Brunswick, 91 per cent of the 549 apparent substance-toxicity deaths between 2020 and 2024 involved two or more classes of drugs.</p>
+
+    <h3>2. Naloxone alone can no longer keep up</h3>
+    <p>Naloxone reverses opioids like fentanyl — but it does <em>not</em> reverse tranquilizers such as medetomidine or xylazine. Front-line workers describe people remaining in deep sedation even after naloxone restores their breathing, requiring prolonged monitoring. In Saint John, harm-reduction staff report some overdoses now needing five or six doses of naloxone, while each kit contains only three.</p>
+
+    <h3>3. Fentanyl itself is stronger</h3>
+    <p>Workers who have been on Moncton's streets for years say the fentanyl circulating today is markedly more potent than it was even four years ago. A more concentrated, less predictable supply means a "normal" amount can become a fatal amount without warning.</p>
+
+    <h3>4. Housing and homelessness deepen the harm</h3>
+    <p>Addiction and homelessness are tangled together, and people leaving government care or living unsheltered are especially exposed. As Moncton advocate Charlie Burrell put it, homelessness is often the end result of the problem rather than its cause — addiction reaches into every kind of household. Untreated trauma and isolation make recovery far harder to reach.</p>
+
+    <h3>5. Treatment and mental-health supports can't meet demand</h3>
+    <p>Recovery beds and mental-health care remain scarce. One Moncton-area program described a client who had waited more than a year for a spot. New Brunswick's minister responsible for Addictions and Mental Health says the province is taking "concrete action" and coordinating with shelters and agencies — but the gap between need and capacity is still wide, and front-line teams are reporting burnout.</p>
+
+    <div class="callout">
+      <h3>The numbers point in one direction</h3>
+      <p style="margin-bottom:0">More overdoses, a more toxic supply, and rescue tools that are losing their reliability. One way to see the rising pressure is in how many naloxone kits the province now puts into the community.</p>
+    </div>
+
+    <figure>
+      <img src="assets/chart3_naloxone.png" alt="Bar chart of naloxone kits distributed in New Brunswick rising from 146 in 2020 to 4,215 in 2024">
+      <figcaption>Take-home naloxone distribution in New Brunswick climbed roughly 30-fold between 2020 and 2024 — a measure of both expanded access and rising need. Source: N.B. Public Health (via CBC News, June 2025).</figcaption>
+    </figure>
+
+    <h2><span class="num">04.</span> Where hope still lives</h2>
+    <p>Amid the strain, Moncton's response also shows what community looks like. Harvest House Atlantic brought on extra counsellors, pastoral-care workers and trained staff; Ensemble Moncton runs the city's overdose-prevention site; the YMCA, the Humanity Project and volunteer advocates have been on the streets around the clock. People are, quite literally, keeping one another alive.</p>
+
+    <p>From a Buddhist perspective, this is the heart of the matter. The teachings ask us to meet suffering — our own and others' — without turning away and without judgment. Addiction is not a moral failure; it is human suffering that calls for compassion, presence and practical help. Awareness, the willingness to <em>see</em> clearly, is where change begins.</p>
+
+    <h3>What any of us can do</h3>
+    <ul class="clean">
+      <li><b>Learn to use naloxone.</b> Free take-home kits and training are available across New Brunswick; knowing how to respond can save a life in the minutes before help arrives.</li>
+      <li><b>Talk about it without shame.</b> Stigma keeps people from seeking help. Speaking about addiction as a health issue makes it safer for someone to reach out.</li>
+      <li><b>Support the front-line organizations</b> doing this work in Moncton — through donations, volunteering, or simply amplifying their needs.</li>
+      <li><b>Check on the people in your circle.</b> Connection is protective. A genuine "how are you, really?" matters more than we know.</li>
+    </ul>
+
+    <!-- ============ NEWSLETTER SIGNUP (Kit) ============ -->
+    <section class="signup" aria-label="Newsletter signup">
+      <h2>Stay connected with our community</h2>
+      <p>Join our letter series for reflections on compassion, community well-being, and the quiet work of helping one another. No noise — just thoughtful notes, now and then.</p>
+
+      <!--
+        ▼▼▼  KIT (formerly ConvertKit) FORM  ▼▼▼
+        Two ways to wire this up — keep ONE:
+
+        OPTION A (recommended): paste your Kit embed snippet here and delete the
+        styled <form> below. From Kit: Grow → Landing Pages & Forms → your
+        "letter series" form → Embed → JavaScript. It looks like:
+        <script async data-uid="XXXXXXXX" src="https://YOURACCOUNT.kit.com/XXXXXXXX/index.js"></script>
+
+        OPTION B: keep the styled form below and replace YOUR_FORM_ID with the
+        numeric ID of your Kit "letter series" form (Embed → HTML shows it in the
+        action URL: https://app.kit.com/forms/XXXXXXX/subscriptions).
+      -->
+      <form class="kit-form"
+            action="https://app.kit.com/forms/YOUR_FORM_ID/subscriptions"
+            method="post" data-sv-form="YOUR_FORM_ID" data-uid="YOUR_FORM_UID">
+        <label for="nl-email" style="position:absolute;left:-9999px;">Email address</label>
+        <input id="nl-email" type="email" name="email_address" placeholder="Your email address" required>
+        <button type="submit">Join the letter series</button>
+      </form>
+      <p class="fineprint">We'll only ever email you our letter series. Unsubscribe anytime.</p>
+    </section>
+    <!-- ============ /NEWSLETTER SIGNUP ============ -->
+
+    <h2><span class="num">05.</span> In the news</h2>
+    <p>The reporting behind this article — worth reading in full:</p>
+    <ul class="news">
+      <li><a href="https://www.cbc.ca/news/canada/new-brunswick/moncton-overdoses-medetomidine-9.7234603" target="_blank" rel="noopener">'We've never seen a spike like this': Veterinary tranquillizer suspected in Moncton overdose surge</a><span class="src">CBC News · June 13, 2026</span></li>
+      <li><a href="https://www.ctvnews.ca/atlantic/new-brunswick/article/more-than-300-drug-overdoses-reported-in-moncton-nb-in-less-than-two-weeks/" target="_blank" rel="noopener">More than 300 drug overdoses reported in Moncton, N.B., in less than two weeks</a><span class="src">CTV News Atlantic · June 13, 2026</span></li>
+      <li><a href="https://www.cbc.ca/news/canada/new-brunswick/dozens-moncton-overdoses-tranquilizer-fentanyl-9.7219666" target="_blank" rel="noopener">Dozens in Moncton suffer overdoses, possibly from tranquillizer-laced fentanyl</a><span class="src">CBC News · June 1, 2026</span></li>
+      <li><a href="https://globalnews.ca/news/11889224/moncton-overdose-spike-tranquillizer/" target="_blank" rel="noopener">Spike in Moncton overdose calls raises concerns drug supply may have tranquillizers</a><span class="src">Global News · June 2026</span></li>
+      <li><a href="https://www.cbc.ca/news/canada/new-brunswick/fentanyl-opioid-deaths-high-1.7570711" target="_blank" rel="noopener">N.B. opioid deaths involving fentanyl at all-time high, says Public Health</a><span class="src">CBC News · June 30, 2025</span></li>
+      <li><a href="https://www.canada.ca/en/public-health/news/2025/06/statement-from-the-council-of-chief-medical-officers-of-health-and-the-chief-coroners-and-chief-medical-examiners---latest-national-data-on-substan.html" target="_blank" rel="noopener">National data on substance-related harms, 2024</a><span class="src">Public Health Agency of Canada · June 25, 2025</span></li>
+    </ul>
+
+    <div class="resources">
+      <h2>Where to find help</h2>
+      <dl>
+        <dt>Ensemble Greater Moncton — Overdose Prevention Site &amp; harm reduction</dt>
+        <dd>Supervised consumption, naloxone, and support in Moncton.</dd>
+        <dt>Avenue B Harm Reduction (Saint John)</dt>
+        <dd>Drug checking, naloxone, and front-line support.</dd>
+        <dt>Take-home naloxone</dt>
+        <dd>Free kits and training are available at many N.B. pharmacies and harm-reduction sites.</dd>
+        <dt>Government of Canada — substance use support</dt>
+        <dd><a href="https://www.canada.ca/en/health-canada/services/substance-use/get-help-with-substance-use.html" target="_blank" rel="noopener">Help with substance use</a> (call or text 1-833-456-4566).</dd>
+        <dt>Kids Help Phone</dt>
+        <dd>1-800-668-6868, or text <b>686868</b>.</dd>
+      </dl>
+    </div>
+
+    <div class="note">
+      <b>A note on this article.</b> Addiction and overdose are sensitive subjects, and behind every figure here is a real person and a grieving family. If you or someone you love is struggling, please reach out to one of the resources above — support is available, and recovery is possible. This piece is offered for community awareness, not as medical advice.
+    </div>
+
+    <div class="sources">
+      <h2>Sources &amp; data notes</h2>
+      <p>All figures are as reported by the sources below and reflect information available as of June 17, 2026. The June 2026 surge was still evolving at the time of writing; daily tallies are preliminary and may be revised. Provincial death figures come from New Brunswick Public Health's opioid-related harm surveillance reporting; national figures from the Public Health Agency of Canada.</p>
+      <ol>
+        <li>CBC News, "'We've never seen a spike like this'…" (June 13, 2026): Harvest House 309 responses June 1–11; ~28–30/day; worst day 52; Ambulance N.B. 248 calls May 29–June 11; Vitalité medetomidine warning.</li>
+        <li>CTV News Atlantic, "More than 300 drug overdoses reported in Moncton…" (June 13, 2026): 34 of 52 responses needed naloxone; fire 23 responses Thursday / 59 total; YMCA 75+ since May 29; medetomidine, xylazine, benzodiazepines noted.</li>
+        <li>CBC News, "Dozens in Moncton suffer overdoses…" (June 1, 2026): Moncton Fire 52 calls Fri–Mon vs 4–5/day normal; Ambulance N.B. 65 calls in 72 hours; Ensemble overdose-prevention site.</li>
+        <li>Global News, "Spike in Moncton overdose calls…" (June 2026): provincial response statement; naloxone, drug checking, Ensemble OPS funding.</li>
+        <li>CBC News, "N.B. opioid deaths involving fentanyl at all-time high" (June 30, 2025): 78 deaths in 2024 (42 fentanyl-involved, 57%); 72 in 2023 (56%); ~40% in 2022; 91% of 549 toxicity deaths (2020–24) involved 2+ drug classes; naloxone kits 146 (2020), 634 (2021), 2,000–3,000 (2022–23), 4,215 (2024).</li>
+        <li>Public Health Agency of Canada (June 25, 2025): 7,146 opioid-related deaths in 2024 nationally; ~20/day; 17% decrease vs 2023; regional variation including N.B.</li>
+      </ol>
+    </div>
+  </article>
+</div>
+
+<footer class="site">
+  © 2026 Saati · Atlantic Buddhist Cultural &amp; Meditation Society · Moncton, New Brunswick<br>
+  Created in a spirit of compassion and community awareness.
+</footer>
+
+</body>
+</html>

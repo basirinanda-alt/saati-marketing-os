@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Saati — Logo (Enso, Speaking)</title>
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #E8DCC4;
+    --sage: #B8D4C8;
+    --sage-dark: #6FA08C;
+    --amber: #D4872C;
+    --amber-glow: #E8B570;
+    --ink: #1B1B1B;
+    --text-primary: #2C2C2C;
+    --text-secondary: #6B6B6B;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 80px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 48px;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px;
+    color: var(--text-primary);
+  }
+  .tagline {
+    color: var(--text-secondary);
+    font-size: 15px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0 0 48px;
+  }
+
+  .stage {
+    position: relative;
+    width: min(560px, 90vw);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+  }
+  .stage svg { width: 100%; height: 100%; display: block; }
+
+  .controls {
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: var(--amber);
+    border: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s ease, transform .15s ease;
+  }
+  button:hover { background: #B8722A; }
+  button:active { transform: translateY(1px); }
+  button.ghost {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid rgba(0,0,0,.18);
+  }
+  button.ghost:hover { background: rgba(0,0,0,.04); }
+
+  .legend {
+    margin-top: 40px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    letter-spacing: 0.6px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+  /* Variants row */
+  .variants {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    width: min(960px, 92vw);
+  }
+  .variant {
+    background: #fff;
+    border: 1px solid rgba(0,0,0,.06);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .variant .label {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 12px;
+  }
+  .variant svg { width: 100%; height: auto; aspect-ratio: 1/1; }
+  .variant.dark { background: var(--ink); }
+  .variant.dark .label { color: rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+
+<h1>Saati</h1>
+<p class="tagline">A warm companion · saati.ca</p>
+
+<div class="stage">
+  <svg id="logo" viewBox="-260 -260 520 520" xmlns="http://www.w3.org/2000/svg" aria-label="Saati logo">
+    <defs>
+      <!-- Brushstroke roughness -->
+      <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/>
+      </filter>
+
+      <!-- Soft inner shadow to give brush dimensionality -->
+      <filter id="ink-soft" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur stdDeviation="0.4"/>
+      </filter>
+
+      <!-- Glow for active bars -->
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2" result="b"/>
+        <feMerge>
+          <feMergeNode in="b"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+
+      <!-- Enso brushstroke path - hand crafted to mimic uploaded reference -->
+      <path id="enso-path"
+        d="M -32 -180
+           C -110 -178 -178 -118 -188 -40
+           C -198  44 -160 132  -82 172
+           C  -4  204  92  192  152  136
+           C  212  74  214 -22  168 -94
+           C  126 -158  52 -184 -10 -180
+           C -22 -180 -28 -180 -32 -180 Z" />
+    </defs>
+
+    <!-- Equalizer bars (drawn first, behind enso) -->
+    <g id="bars"></g>
+
+    <!-- The Enso -->
+    <g id="enso" filter="url(#brush)">
+      <!-- main brushstroke body -->
+      <path d="M -34 -178
+               C -114 -176 -180 -116 -190 -38
+               C -200  46 -162 134  -84 174
+               C  -6  206  94  194  154  138
+               C  214  76  216 -20  170 -92
+               C  130 -154  60 -180 -4 -178"
+            fill="none"
+            stroke="var(--ink)"
+            stroke-width="28"
+            stroke-linecap="round"
+            stroke-linejoin="round" />
+      <!-- thicker starting blob (lower-left) -->
+      <ellipse cx="-178" cy="-30" rx="22" ry="28" fill="var(--ink)" transform="rotate(-18 -178 -30)"/>
+      <!-- tapering tail texture (upper-right end) -->
+      <path d="M 8 -180 C -2 -182 -16 -180 -28 -178"
+            fill="none" stroke="var(--ink)" stroke-width="14" stroke-linecap="round" opacity="0.85"/>
+      <!-- subtle inner highlight to give brushstroke dimension -->
+      <path d="M -30 -168
+               C -106 -164 -168 -108 -178 -36
+               C -188  42 -152 124  -78 162
+               C  -4  192  88  182  144  130
+               C  202  72  204 -18  160 -86"
+            fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tiny brushstroke specks for authenticity -->
+    <g opacity="0.85" filter="url(#brush)">
+      <circle cx="-200" cy="-10" r="3" fill="var(--ink)"/>
+      <circle cx="-194" cy="10"  r="2" fill="var(--ink)"/>
+      <circle cx="14" cy="-184" r="2.5" fill="var(--ink)"/>
+      <circle cx="22" cy="-188" r="1.6" fill="var(--ink)"/>
+    </g>
+  </svg>
+</div>
+
+<div class="controls">
+  <button id="speakBtn">Start speaking</button>
+  <button class="ghost" id="resetBtn">Reset</button>
+</div>
+
+<div class="legend">
+  <span><i class="swatch" style="background:#B8D4C8"></i> Sage · presence</span>
+  <span><i class="swatch" style="background:#D4872C"></i> Amber · warmth</span>
+  <span><i class="swatch" style="background:#6FA08C"></i> Deep sage · depth</span>
+</div>
+
+<div class="variants">
+  <div class="variant">
+    <svg viewBox="-260 -260 520 520" xmlns="http://www.w3.org/2000/svg">
+      <use href="#static-logo"/>
+    </svg>
+    <div class="label">Mark · Light</div>
+  </div>
+  <div class="variant dark">
+    <svg viewBox="-260 -260 520 520" xmlns="http://www.w3.org/2000/svg">
+      <use href="#static-logo-dark"/>
+    </svg>
+    <div class="label">Mark · Dark</div>
+  </div>
+  <div class="variant">
+    <svg viewBox="-260 -120 520 240" xmlns="http://www.w3.org/2000/svg">
+      <use href="#static-logo" transform="translate(-160 0) scale(0.6)"/>
+      <text x="20" y="18" font-family="DM Serif Display, Georgia, serif" font-size="80" fill="#2C2C2C">Saati</text>
+      <text x="22" y="58" font-family="Inter, sans-serif" font-size="16" letter-spacing="3" fill="#6B6B6B">A WARM COMPANION</text>
+    </svg>
+    <div class="label">Lockup · Horizontal</div>
+  </div>
+</div>
+
+<!-- Hidden static-logo defs for variant cards -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="brush2" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.4"/>
+    </filter>
+
+    <g id="static-logo">
+      <!-- 3 static color arcs around the enso -->
+      <g opacity="0.95">
+        <circle cx="0" cy="0" r="232" fill="none" stroke="#B8D4C8" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="220" fill="none" stroke="#D4872C" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" transform="rotate(8)"/>
+        <circle cx="0" cy="0" r="208" fill="none" stroke="#6FA08C" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" transform="rotate(16)"/>
+      </g>
+      <g filter="url(#brush2)">
+        <path d="M -34 -178
+                 C -114 -176 -180 -116 -190 -38
+                 C -200  46 -162 134  -84 174
+                 C  -6  206  94  194  154  138
+                 C  214  76  216 -20  170 -92
+                 C  130 -154  60 -180 -4 -178"
+              fill="none" stroke="#1B1B1B" stroke-width="28"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="-178" cy="-30" rx="22" ry="28" fill="#1B1B1B" transform="rotate(-18 -178 -30)"/>
+      </g>
+    </g>
+
+    <g id="static-logo-dark">
+      <g opacity="0.95">
+        <circle cx="0" cy="0" r="232" fill="none" stroke="#B8D4C8" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="220" fill="none" stroke="#E8B570" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" transform="rotate(8)"/>
+        <circle cx="0" cy="0" r="208" fill="none" stroke="#6FA08C" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" transform="rotate(16)"/>
+      </g>
+      <g filter="url(#brush2)">
+        <path d="M -34 -178
+                 C -114 -176 -180 -116 -190 -38
+                 C -200  46 -162 134  -84 174
+                 C  -6  206  94  194  154  138
+                 C  214  76  216 -20  170 -92
+                 C  130 -154  60 -180 -4 -178"
+              fill="none" stroke="#F5F0E8" stroke-width="28"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="-178" cy="-30" rx="22" ry="28" fill="#F5F0E8" transform="rotate(-18 -178 -30)"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<script>
+  /* ---------- Build the equalizer bars ---------- */
+  const bars = document.getElementById('bars');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // Three concentric rings, each in a theme color.
+  // Bars are radial: a short rectangle pointing outward at each angle.
+  const rings = [
+    { color: '#B8D4C8', radius: 200, count: 64, baseLen: 8,  maxLen: 36, width: 3.5, phase: 0.0 },  // sage
+    { color: '#D4872C', radius: 220, count: 56, baseLen: 6,  maxLen: 44, width: 3.0, phase: 1.3 },  // amber
+    { color: '#6FA08C', radius: 240, count: 48, baseLen: 5,  maxLen: 30, width: 2.5, phase: 2.6 },  // deep sage
+  ];
+
+  const allBars = [];
+
+  rings.forEach((ring, ringIdx) => {
+    for (let i = 0; i < ring.count; i++) {
+      const angle = (i / ring.count) * 360;
+      const bar = document.createElementNS(NS, 'rect');
+      bar.setAttribute('x', -ring.width / 2);
+      bar.setAttribute('y', -ring.baseLen);
+      bar.setAttribute('width', ring.width);
+      bar.setAttribute('height', ring.baseLen);
+      bar.setAttribute('rx', ring.width / 2);
+      bar.setAttribute('fill', ring.color);
+      bar.setAttribute('transform', `rotate(${angle}) translate(0 ${-ring.radius})`);
+      bar.setAttribute('opacity', '0.55');
+      bars.appendChild(bar);
+      allBars.push({ el: bar, ring, ringIdx, angle, idx: i });
+    }
+  });
+
+  /* ---------- Animation ---------- */
+  let speaking = false;
+  let t = 0;
+  const speakBtn = document.getElementById('speakBtn');
+  const resetBtn = document.getElementById('resetBtn');
+
+  speakBtn.addEventListener('click', () => {
+    speaking = !speaking;
+    speakBtn.textContent = speaking ? 'Stop speaking' : 'Start speaking';
+  });
+  resetBtn.addEventListener('click', () => {
+    speaking = false;
+    speakBtn.textContent = 'Start speaking';
+  });
+
+  // Smooth random envelope per bar (Perlin-like via summed sines)
+  function noise(x, seed) {
+    return (
+      Math.sin(x * 1.7 + seed * 0.7) * 0.5 +
+      Math.sin(x * 2.9 + seed * 1.3) * 0.3 +
+      Math.sin(x * 4.7 + seed * 2.1) * 0.2
+    );
+  }
+
+  function frame() {
+    t += 0.045;
+    const speakingAmp = speaking ? 1 : 0.12; // idle breathing when not speaking
+    const breathing = 0.5 + 0.5 * Math.sin(t * 0.4);
+
+    allBars.forEach((b) => {
+      const seed = b.ringIdx * 31 + b.idx;
+      // equalizer envelope: fast multi-frequency wobble
+      const n = noise(t + b.ring.phase, seed);
+      const env = (n + 1) / 2; // 0..1
+      const amp = speaking
+        ? Math.pow(env, 1.4) // sharper peaks when speaking
+        : 0.15 + 0.25 * breathing; // gentle breathing when idle
+
+      const len = b.ring.baseLen + (b.ring.maxLen - b.ring.baseLen) * amp * speakingAmp;
+      b.el.setAttribute('y', -len);
+      b.el.setAttribute('height', len);
+      b.el.setAttribute('opacity', (0.45 + 0.5 * amp).toFixed(3));
+    });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
